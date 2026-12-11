@@ -2,7 +2,7 @@
 
 **Kelompok 6 | Kelas SI-PBI | MK Sistem Operasi & Praktikum Sistem Operasi**
 **Repository utama:** https://github.com/adivamayy/so-backup-restore-5A
-**Commit acuan akhir (`main`):** `b956541`
+**Commit acuan akhir (`main`):** `7707c49`
 
 > Berkas ini diisi oleh seluruh anggota. Bagian bertanda `<isi ...>` harus diganti dengan data asli masing-masing sebelum CP-4. Tautan fork dan hash commit harus bisa dibuka di GitHub.
 

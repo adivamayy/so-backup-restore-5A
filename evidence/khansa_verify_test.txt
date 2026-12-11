@@ -1,0 +1,17 @@
+PENGUJIAN POSITIF - Checksum cocok
+
+Arsip: /tmp/arsip-positif.tar.gz
+SHA-256 yang diharapkan: 522fcfbad7e25911697b841e0157e212529d09fd9acc4b361ebfe4689dadcdc6
+SHA-256 aktual:          522fcfbad7e25911697b841e0157e212529d09fd9acc4b361ebfe4689dadcdc6
+BERHASIL: Integritas arsip telah diverifikasi.
+HASIL: OK
+Exit code: 0
+
+PENGUJIAN NEGATIF - Checksum berbeda
+
+Arsip: /tmp/arsip-positif.tar.gz
+SHA-256 yang diharapkan: 522fcfbad7e25911697b841e0157e212529d09fd9acc4b361ebfe4689dadcdc6
+SHA-256 aktual:          6adbffc8e289a348994eb2dd84bf691fd5a4868ee42c3c06697a00f575b83197
+ERROR: Verifikasi integritas arsip gagal!
+HASIL: GAGAL
+Exit code: 4
