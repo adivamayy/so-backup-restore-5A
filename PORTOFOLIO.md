@@ -44,12 +44,6 @@ Uji tingkat kelompok: dua proses backup dijalankan bersamaan, proses kedua ditol
 - Eksperimen permission direktori 700, 704, dan 701 dengan dua akun (`adivamay` dan `penguji`), tercatat di `evidence/mhs1_akun_berbeda.txt` dan `evidence/mhs1_perm_direktori.txt`.
 - `docs/analisis-adiva.md`, `tests/jalankan_semua_uji.sh`, serta finalisasi `README.md` dan `PORTOFOLIO.md`.
 
-**Konsep SO yang saya pelajari**
-- Bit `r` dan `x` pada direktori punya fungsi berbeda. `r` membuka daftar nama, `x` membuka akses ke isi. Backup dengan `tar` memerlukan keduanya.
-- Exit status adalah satu-satunya saluran balik dari proses anak ke proses induk, jadi kode yang berbeda per kegagalan membuat skrip bisa dirangkai dan diuji otomatis.
-- Pemeriksaan izin di shell berlaku untuk pengguna efektif. Pengujian proteksi harus memakai akun non-root, karena `root` melewati pemeriksaan izin.
-- Validasi tidak menghilangkan risiko TOCTOU. Lock hanya mencegah dua backup bersamaan, tidak mencegah proses lain mengubah sumber.
-
 **Kendala dan perbaikan:** Saat memindahkan file dari Windows ke WSL, muncul file Zone.Identifier dan .save yang ikut terdeteksi Git. Saya tambahkan *:Zone.Identifier dan data/ ke .gitignore agar tidak ter-commit, lalu memeriksa git status dan git diff --stat sebelum commit.
 
 **Tautan:** repo pribadi `https://github.com/adivamayy/so-backup-restore-5A-adiva` | branch feat/validasi dan fix/test-validasi| commit `8588f84`, `432b9e0`
@@ -65,9 +59,8 @@ Uji tingkat kelompok: dua proses backup dijalankan bersamaan, proses kedua ditol
 ## Bagian Khansa Khayyira K. (2510512059)
 
 **Yang dikerjakan:** `scripts/verify.sh`, `tests/test_verify.sh`, `config/backup-permissions.conf`, `scripts/set_backup_permissions.sh`, `tests/test_permissions.sh`.
-**Refleksi:** Selama pengerjaan proyek ini, saya bertanggung jawab dalam implementasi verifikasi integritas arsip menggunakan checksum SHA-256 serta pengaturan hak akses pada direktori backup. Saya mengembangkan script `verify.sh` untuk memastikan kesesuaian checksum antara arsip dan file checksum yang tersedia, serta melakukan pengujian terhadap kondisi ketika isi arsip mengalami perubahan. Selain itu, saya mengembangkan `set_backup_permissions.sh` untuk mengatur kepemilikan dan hak akses backup berdasarkan konfigurasi yang telah ditentukan.
-Melalui pengerjaan ini, saya memperoleh pemahaman lebih lanjut mengenai penggunaan SHA-256 untuk memeriksa integritas data, konsep permission dan ownership pada Linux, serta pentingnya pengujian dalam memastikan script berjalan sesuai dengan fungsinya. Saya juga belajar bahwa proses backup tidak hanya berkaitan dengan penyimpanan data, tetapi perlu memperhatikan integritas dan keamanan akses agar data tetap terjaga.
-**Fork:** `https://github.com/khansakhayyira/so-backup-restore-5A` | Commit: `f0973fd`, `4ae81ff`
+**Refleksi:** `<diisi Khansa>`
+**Fork:** `<URL fork Khansa>` | Commit: `f0973fd`, `4ae81ff`
 
 ## Bagian Muhammad Naufal Ghani (2510512072)
 
