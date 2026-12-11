@@ -16,7 +16,7 @@ Sistem shell script yang memvalidasi direktori sumber, membuat arsip `.tar.gz` b
 |---|---|---|---|---|
 | Adiva Mayyadah P.P. | 2510512111 | Validasi sumber dan parameter | `8588f84`, `432b9e0` | `https://github.com/adivamayy/so-backup-restore-5A-adiva` |
 | Ahmad Nafis Ridho | 2510512048 | Arsip `.tar.gz`, CPU/memori | `29635a4` | `<URL fork Nafis>` |
-| Khansa Khayyira K. | 2510512059 | Verifikasi SHA-256, pembatasan akses | `f0973fd`, `4ae81ff` | `<URL fork Khansa>` |
+| Khansa Khayyira K. | 2510512059 | Verifikasi SHA-256, pembatasan akses | `f0973fd`, `4ae81ff` |  `https://github.com/khansakhayyira/so-backup-restore-5A` |
 | Muhammad Naufal Ghani | 2510512072 | Restore | `f834282` | `<URL fork Naufal>` |
 | Rania Lionar | 2510512085 | Lock, log, laporan, Docker | `cb0ed48`, `126428a` | `<URL fork Rania>` |
 
@@ -65,8 +65,9 @@ Uji tingkat kelompok: dua proses backup dijalankan bersamaan, proses kedua ditol
 ## Bagian Khansa Khayyira K. (2510512059)
 
 **Yang dikerjakan:** `scripts/verify.sh`, `tests/test_verify.sh`, `config/backup-permissions.conf`, `scripts/set_backup_permissions.sh`, `tests/test_permissions.sh`.
-**Refleksi:** `<diisi Khansa>`
-**Fork:** `<URL fork Khansa>` | Commit: `f0973fd`, `4ae81ff`
+**Refleksi:** Selama pengerjaan proyek ini, saya bertanggung jawab dalam implementasi verifikasi integritas arsip menggunakan checksum SHA-256 serta pengaturan hak akses pada direktori backup. Saya mengembangkan script `verify.sh` untuk memastikan kesesuaian checksum antara arsip dan file checksum yang tersedia, serta melakukan pengujian terhadap kondisi ketika isi arsip mengalami perubahan. Selain itu, saya mengembangkan `set_backup_permissions.sh` untuk mengatur kepemilikan dan hak akses backup berdasarkan konfigurasi yang telah ditentukan.
+Melalui pengerjaan ini, saya memperoleh pemahaman lebih lanjut mengenai penggunaan SHA-256 untuk memeriksa integritas data, konsep permission dan ownership pada Linux, serta pentingnya pengujian dalam memastikan script berjalan sesuai dengan fungsinya. Saya juga belajar bahwa proses backup tidak hanya berkaitan dengan penyimpanan data, tetapi perlu memperhatikan integritas dan keamanan akses agar data tetap terjaga.
+**Fork:** `https://github.com/khansakhayyira/so-backup-restore-5A` | Commit: `f0973fd`, `4ae81ff`
 
 ## Bagian Muhammad Naufal Ghani (2510512072)
 
