@@ -64,10 +64,18 @@ Uji tingkat kelompok: dua proses backup dijalankan bersamaan, proses kedua ditol
 
 ## Bagian Khansa Khayyira K. (2510512059)
 
-**Yang dikerjakan:** `scripts/verify.sh`, `tests/test_verify.sh`, `config/backup-permissions.conf`, `scripts/set_backup_permissions.sh`, `tests/test_permissions.sh`.
-**Refleksi:** Selama pengerjaan proyek ini, saya bertanggung jawab dalam implementasi verifikasi integritas arsip menggunakan checksum SHA-256 serta pengaturan hak akses pada direktori backup. Saya mengembangkan script `verify.sh` untuk memastikan kesesuaian checksum antara arsip dan file checksum yang tersedia, serta melakukan pengujian terhadap kondisi ketika isi arsip mengalami perubahan. Selain itu, saya mengembangkan `set_backup_permissions.sh` untuk mengatur kepemilikan dan hak akses backup berdasarkan konfigurasi yang telah ditentukan.
-Melalui pengerjaan ini, saya memperoleh pemahaman lebih lanjut mengenai penggunaan SHA-256 untuk memeriksa integritas data, konsep permission dan ownership pada Linux, serta pentingnya pengujian dalam memastikan script berjalan sesuai dengan fungsinya. Saya juga belajar bahwa proses backup tidak hanya berkaitan dengan penyimpanan data, tetapi perlu memperhatikan integritas dan keamanan akses agar data tetap terjaga.
-**Fork:** `https://github.com/khansakhayyira/so-backup-restore-5A` | Commit: `f0973fd`, `4ae81ff`
+**Yang saya kerjakan**
+- `scripts/verify.sh`: mengembangkan script untuk memverifikasi integritas arsip backup menggunakan checksum SHA-256 dengan membandingkan checksum arsip dan file checksum.
+- `tests/test_verify.sh`: membuat pengujian untuk memastikan proses verifikasi berhasil ketika checksum sesuai dan mendeteksi kegagalan ketika isi arsip mengalami perubahan.
+- `config/backup-permissions.conf`: membuat file konfigurasi untuk menentukan pengaturan kepemilikan dan hak akses backup.
+- `scripts/set_backup_permissions.sh`: mengembangkan script untuk menerapkan pengaturan user, group, dan permission berdasarkan konfigurasi.
+- `tests/test_permissions.sh`: membuat pengujian untuk memastikan pengaturan hak akses backup diterapkan sesuai konfigurasi.
+
+**Refleksi:**
+
+Selama pengerjaan proyek ini, salah satu tantangan yang saya hadapi adalah memastikan proses verifikasi checksum dapat membedakan arsip yang masih utuh dengan arsip yang telah mengalami perubahan. Untuk memastikan hal tersebut, saya membuat skenario pengujian positif dan negatif, yaitu memverifikasi arsip dengan checksum yang sesuai serta mengubah isi arsip untuk memastikan sistem dapat mendeteksi ketidaksesuaian checksum. Tantangan lainnya adalah memastikan pengaturan hak akses backup dapat diterapkan sesuai dengan konfigurasi yang telah ditentukan. Saya mengatasinya dengan memisahkan pengaturan dalam file konfigurasi dan menerapkannya melalui script `set_backup_permissions.sh`, kemudian melakukan pengujian untuk memeriksa hasil penerapan permission. Dari proses tersebut, saya belajar bahwa implementasi fitur perlu disertai pengujian pada berbagai kondisi agar kesalahan dapat diketahui dan diperbaiki sebelum fitur digunakan dalam sistem secara keseluruhan.
+
+**Tautan:** repo pribadi `https://github.com/khansakhayyira/so-backup-restore-5A` | Commit: `f0973fd`, `4ae81ff`
 
 ## Bagian Muhammad Naufal Ghani (2510512072)
 
