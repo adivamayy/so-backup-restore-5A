@@ -2,7 +2,7 @@
 
 **Kelompok 6 | Kelas SI-PBI | MK Sistem Operasi & Praktikum Sistem Operasi**
 **Repository utama:** https://github.com/adivamayy/so-backup-restore-5A
-**Commit acuan akhir (`main`):** `<isi hash dari: git rev-parse --short HEAD>`
+**Commit acuan akhir (`main`):** `7707c49`
 
 > Berkas ini diisi oleh seluruh anggota. Bagian bertanda `<isi ...>` harus diganti dengan data asli masing-masing sebelum CP-4. Tautan fork dan hash commit harus bisa dibuka di GitHub.
 
@@ -18,7 +18,7 @@ Sistem shell script yang memvalidasi direktori sumber, membuat arsip `.tar.gz` b
 | Ahmad Nafis Ridho | 2510512048 | Arsip `.tar.gz`, CPU/memori | `29635a4` | `<URL fork Nafis>` |
 | Khansa Khayyira K. | 2510512059 | Verifikasi SHA-256, pembatasan akses | `f0973fd`, `4ae81ff` |  `https://github.com/khansakhayyira/so-backup-restore-5A` |
 | Muhammad Naufal Ghani | 2510512072 | Restore | `f834282` | `<URL fork Naufal>` |
-| Rania Lionar | 2510512085 | Lock, log, laporan, Docker | `cb0ed48`, `126428a` | `<URL fork Rania>` |
+| Rania Lionar | 2510512085 | Lock, log, laporan, Docker | `cb0ed48`, `126428a`, `90a40ce` | `https://github.com/lioorania/so-backup-restore-5A` |
 
 ## Skenario Uji Positif dan Negatif per Anggota
 
@@ -28,7 +28,7 @@ Sistem shell script yang memvalidasi direktori sumber, membuat arsip `.tar.gz` b
 | Nafis | Arsip terbentuk, `tar -tzf` sesuai, `sha256sum -c` OK, exit 0 | Tujuan tidak bisa ditulis atau tidak ada, exit 3; sumber tidak ada, exit 2 | `evidence/archive_uji.txt`, `evidence/uji_beban_nafis.txt` |
 | Khansa | Checksum cocok, exit 0 | Isi arsip diubah, FAILED, exit 4 | `evidence/khansa_verify_test.txt`, `evidence/permission_test.txt` |
 | Naufal | Restore identik dengan sumber (`diff -r`), exit 0 | Arsip rusak atau berpath berbahaya ditolak, exit 5 | `evidence/restore_uji.txt` |
-| Rania | Container membaca laporan lewat mount `:ro`, exit 0 | Backup kedua saat lock aktif ditolak, exit 6; tulis lewat mount `:ro` ditolak, exit 1 | `evidence/uji_lock.txt`, `evidence/docker_readonly_rania.txt` |
+| Rania | Container membaca laporan lewat mount `:ro`, exit 0; backup berhasil dan laporan valid, exit 0 | Backup kedua saat lock aktif ditolak, exit 6; tulis lewat mount `:ro` ditolak, exit 1; direktori tujuan sama dengan atau berada di dalam sumber ditolak, exit 3 | `evidence/uji_lock.txt`, `evidence/docker_readonly_rania.txt`, `evidence/uji_backup_rania.txt` |
 
 Uji tingkat kelompok: dua proses backup dijalankan bersamaan, proses kedua ditolak oleh lock (exit 6).
 
@@ -43,6 +43,12 @@ Uji tingkat kelompok: dua proses backup dijalankan bersamaan, proses kedua ditol
 - `tests/test_validasi.sh`: satu skenario positif dan tiga negatif dengan data dummy di direktori sementara.
 - Eksperimen permission direktori 700, 704, dan 701 dengan dua akun (`adivamay` dan `penguji`), tercatat di `evidence/mhs1_akun_berbeda.txt` dan `evidence/mhs1_perm_direktori.txt`.
 - `docs/analisis-adiva.md`, `tests/jalankan_semua_uji.sh`, serta finalisasi `README.md` dan `PORTOFOLIO.md`.
+
+**Konsep SO yang saya pelajari**
+- Bit `r` dan `x` pada direktori punya fungsi berbeda. `r` membuka daftar nama, `x` membuka akses ke isi. Backup dengan `tar` memerlukan keduanya.
+- Exit status adalah satu-satunya saluran balik dari proses anak ke proses induk, jadi kode yang berbeda per kegagalan membuat skrip bisa dirangkai dan diuji otomatis.
+- Pemeriksaan izin di shell berlaku untuk pengguna efektif. Pengujian proteksi harus memakai akun non-root, karena `root` melewati pemeriksaan izin.
+- Validasi tidak menghilangkan risiko TOCTOU. Lock hanya mencegah dua backup bersamaan, tidak mencegah proses lain mengubah sumber.
 
 **Kendala dan perbaikan:** Saat memindahkan file dari Windows ke WSL, muncul file Zone.Identifier dan .save yang ikut terdeteksi Git. Saya tambahkan *:Zone.Identifier dan data/ ke .gitignore agar tidak ter-commit, lalu memeriksa git status dan git diff --stat sebelum commit.
 
@@ -59,8 +65,9 @@ Uji tingkat kelompok: dua proses backup dijalankan bersamaan, proses kedua ditol
 ## Bagian Khansa Khayyira K. (2510512059)
 
 **Yang dikerjakan:** `scripts/verify.sh`, `tests/test_verify.sh`, `config/backup-permissions.conf`, `scripts/set_backup_permissions.sh`, `tests/test_permissions.sh`.
-**Refleksi:** `<diisi Khansa>`
-**Fork:** `<URL fork Khansa>` | Commit: `f0973fd`, `4ae81ff`
+**Refleksi:** Selama pengerjaan proyek ini, saya bertanggung jawab dalam implementasi verifikasi integritas arsip menggunakan checksum SHA-256 serta pengaturan hak akses pada direktori backup. Saya mengembangkan script `verify.sh` untuk memastikan kesesuaian checksum antara arsip dan file checksum yang tersedia, serta melakukan pengujian terhadap kondisi ketika isi arsip mengalami perubahan. Selain itu, saya mengembangkan `set_backup_permissions.sh` untuk mengatur kepemilikan dan hak akses backup berdasarkan konfigurasi yang telah ditentukan.
+Melalui pengerjaan ini, saya memperoleh pemahaman lebih lanjut mengenai penggunaan SHA-256 untuk memeriksa integritas data, konsep permission dan ownership pada Linux, serta pentingnya pengujian dalam memastikan script berjalan sesuai dengan fungsinya. Saya juga belajar bahwa proses backup tidak hanya berkaitan dengan penyimpanan data, tetapi perlu memperhatikan integritas dan keamanan akses agar data tetap terjaga.
+**Fork:** `https://github.com/khansakhayyira/so-backup-restore-5A` | Commit: `f0973fd`, `4ae81ff`
 
 ## Bagian Muhammad Naufal Ghani (2510512072)
 
@@ -70,9 +77,10 @@ Uji tingkat kelompok: dua proses backup dijalankan bersamaan, proses kedua ditol
 
 ## Bagian Rania Lionar (2510512085)
 
-**Yang dikerjakan:** `scripts/backup.sh`, `scripts/report.sh`, `tests/test_backup.sh`, uji `flock`, log, dan uji Docker read-only.
-**Refleksi:** `<diisi Rania>`
-**Fork:** `<URL fork Rania>` | Commit: `cb0ed48`, `126428a`
+**Yang dikerjakan:** `scripts/backup.sh`, `scripts/report.sh`, `tests/test_backup.sh`, uji `flock`, logging, validasi direktori tujuan, integrasi checksum dan laporan, serta pengujian Docker read-only.
+**Refleksi:** Selama pengerjaan proyek ini, saya bertanggung jawab dalam mengintegrasikan proses backup melalui `scripts/backup.sh` dan pembuatan laporan melalui `scripts/report.sh`. Saya mengimplementasikan mekanisme penguncian menggunakan `flock` untuk mencegah beberapa proses backup berjalan secara bersamaan, menambahkan logging untuk mencatat aktivitas dan kesalahan, serta mengintegrasikan proses validasi sumber, pembuatan arsip, verifikasi checksum, dan pembuatan laporan backup. Saya juga menambahkan validasi agar direktori tujuan tidak sama dengan atau berada di dalam direktori sumber.
+Selain implementasi, saya membuat automated test untuk menguji keberhasilan backup, input yang tidak valid, dan proses backup bersamaan. Saya juga melakukan pengujian Docker menggunakan bind mount read-only untuk memastikan laporan dapat dibaca tetapi tidak dapat dimodifikasi melalui container. Melalui proyek ini, saya mempelajari penggunaan file locking, pengelolaan proses, logging, exit code, integrasi antar-script Bash, serta pentingnya pengujian untuk memastikan keamanan dan keandalan sistem backup. Saya juga belajar mendokumentasikan hasil pengujian agar setiap implementasi dapat dipertanggungjawabkan.
+**Fork:** `https://github.com/lioorania/so-backup-restore-5A` | Commit: `cb0ed48`, `126428a`, `90a40ce`
 
 ---
 
