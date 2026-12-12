@@ -17,7 +17,7 @@ Sistem shell script yang memvalidasi direktori sumber, membuat arsip `.tar.gz` b
 | Adiva Mayyadah P.P. | 2510512111 | Validasi sumber dan parameter | `8588f84`, `432b9e0` | `https://github.com/adivamayy/so-backup-restore-5A-adiva` |
 | Ahmad Nafis Ridho | 2510512048 | Arsip `.tar.gz`, CPU/memori | `29635a4`, `d88656a`, `9a7a6b3`, `77eaf3d` | `https://github.com/Princefrozz/so-backup-restore-5A` |
 | Khansa Khayyira K. | 2510512059 | Verifikasi SHA-256, pembatasan akses | `f0973fd`, `4ae81ff` |  `https://github.com/khansakhayyira/so-backup-restore-5A` |
-| Muhammad Naufal Ghani | 2510512072 | Restore | `f834282` | `<URL fork Naufal>` |
+| Muhammad Naufal Ghani | 2510512072 | Restore | `f834282` | `https://github.com/15naufalghani-max/so-backup-restore-5A.git` |
 | Rania Lionar | 2510512085 | Lock, log, laporan, Docker | `cb0ed48`, `126428a`, `90a40ce` | `https://github.com/lioorania/so-backup-restore-5A` |
 
 ## Skenario Uji Positif dan Negatif per Anggota
@@ -81,8 +81,11 @@ Selama pengerjaan proyek ini, salah satu tantangan yang saya hadapi adalah memas
 ## Bagian Muhammad Naufal Ghani (2510512072)
 
 **Yang dikerjakan:** `scripts/restore.sh`, `tests/test_restore.sh`, `tests/make_fixtures_restore.sh`, `docs/kasus-uji-restore.md`.
-**Refleksi:** `<diisi Naufal>`
-**Fork:** `<URL fork Naufal>` | Commit: `f834282`
+**Refleksi:** 
+* **Hal yang Sudah Dikuasai:** Pemahaman praktis mengenai operasi atomik `rename(2)` pada satu *filesystem*, pemisahan aliran `stdout` dan `stderr` dalam rekayasa shell script, pengelolaan *exit status*, serta perancangan skenario uji negatif yang deterministik.
+* **Hal yang Masih Perlu Dipelajari:** Pengukuran profil beban memori/I/O tingkat kernel secara mendalam dan penerapan mekanisme pembatasan kuota ukuran ekstraksi (*anti zip-bomb*) sebelum proses dekompresi dijalankan.
+
+**Fork:** `https://github.com/15naufalghani-max/so-backup-restore-5A.git` | Commit: `f834282`
 
 ## Bagian Rania Lionar (2510512085)
 
