@@ -80,12 +80,17 @@ Selama pengerjaan proyek ini, salah satu tantangan yang saya hadapi adalah memas
 
 ## Bagian Muhammad Naufal Ghani (2510512072)
 
-**Yang dikerjakan:** `scripts/restore.sh`, `tests/test_restore.sh`, `tests/make_fixtures_restore.sh`, `docs/kasus-uji-restore.md`.
+**Yang dikerjakan:** 
+* `scripts/restore.sh`: gerbang validasi parameter/izin, verifikasi integritas melalui `verify.sh`, inspeksi struktur arsip `tar -tzf` anti-*path traversal*, ekstraksi ke direktori sementara dengan `--no-same-owner`, pembersihan otomatis via `trap`, serta publikasi atomik melalui `mv`
+* `tests/test_restore.sh`: membangkitkan data uji deterministik dengan arsip valid, arsip terpotong dengan checksum lama/baru, arsip tanpa checksum, serta arsip dengan *path traversal* dan *absolute path*
+*  `tests/make_fixtures_restore.sh`: pengujian otomatis skenario TC-R1 hingga TC-R8 dan menyimpan buktinya pada `evidence/restore_uji.txt`
+*   `docs/analisis-naufal.md`: dokumentasi analisis konsep sistem operasi
+
 **Refleksi:** 
 * **Hal yang Sudah Dikuasai:** Pemahaman praktis mengenai operasi atomik `rename(2)` pada satu *filesystem*, pemisahan aliran `stdout` dan `stderr` dalam rekayasa shell script, pengelolaan *exit status*, serta perancangan skenario uji negatif yang deterministik.
 * **Hal yang Masih Perlu Dipelajari:** Pengukuran profil beban memori/I/O tingkat kernel secara mendalam dan penerapan mekanisme pembatasan kuota ukuran ekstraksi (*anti zip-bomb*) sebelum proses dekompresi dijalankan.
 
-**Fork:** `https://github.com/15naufalghani-max/so-backup-restore-5A.git` | Commit: `f834282`
+**Fork:** `https://github.com/15naufalghani-max/so-backup-restore-5A.git` | Commit: `77523f1` `7e110b6` 
 
 ## Bagian Rania Lionar (2510512085)
 
