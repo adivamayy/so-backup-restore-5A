@@ -15,7 +15,7 @@ Sistem shell script yang memvalidasi direktori sumber, membuat arsip `.tar.gz` b
 | Anggota | NIM | Komponen | Commit | Fork pribadi |
 |---|---|---|---|---|
 | Adiva Mayyadah P.P. | 2510512111 | Validasi sumber dan parameter | `8588f84`, `432b9e0` | `https://github.com/adivamayy/so-backup-restore-5A-adiva` |
-| Ahmad Nafis Ridho | 2510512048 | Arsip `.tar.gz`, CPU/memori | `29635a4` | `<URL fork Nafis>` |
+| Ahmad Nafis Ridho | 2510512048 | Arsip `.tar.gz`, CPU/memori | `29635a4`, `d88656a`, `9a7a6b3`, `77eaf3d` | `https://github.com/Princefrozz/so-backup-restore-5A` |
 | Khansa Khayyira K. | 2510512059 | Verifikasi SHA-256, pembatasan akses | `f0973fd`, `4ae81ff` |  `https://github.com/khansakhayyira/so-backup-restore-5A` |
 | Muhammad Naufal Ghani | 2510512072 | Restore | `f834282` | `<URL fork Naufal>` |
 | Rania Lionar | 2510512085 | Lock, log, laporan, Docker | `cb0ed48`, `126428a`, `90a40ce` | `https://github.com/lioorania/so-backup-restore-5A` |
@@ -58,9 +58,23 @@ Uji tingkat kelompok: dua proses backup dijalankan bersamaan, proses kedua ditol
 
 ## Bagian Ahmad Nafis Ridho (2510512048)
 
-**Yang dikerjakan:** `scripts/archive.sh`, `tests/uji_archive.sh`, uji beban 10 MB dan 300 MB dengan `/usr/bin/time -v`.
-**Refleksi:** `<diisi Nafis>`
-**Fork:** `<URL fork Nafis>` | Commit: `29635a4`
+**Peran:** pembuatan arsip `.tar.gz` bertimestamp beserta checksum SHA-256, serta pengamatan proses, CPU, dan memori pada dua ukuran beban.
+
+**Yang saya kerjakan**
+- `scripts/archive.sh`: validasi parameter, direktori sumber (`-d`, `-r`, `-x`, tolak `/`), direktori tujuan (`-d`, `-w`, `-x`, tolak tujuan sama dengan atau di dalam sumber), pembuatan arsip `.tar.gz` berpath relatif (`-C`) lewat berkas sementara `.partial` lalu `mv -n` atomik, penolakan penimpaan arsip dengan nama sama, pembuatan `.sha256` dari dalam direktori tujuan (lewat `.sha256.partial`), `trap cleanup EXIT`, pencatatan log ke `stderr`/file log, dan `stdout` khusus path arsip (exit `0`, `1`, `2`, `3`).
+- `tests/uji_archive.sh` dan `evidence/archive_uji.txt`: pengujian otomatis 6 skenario positif dan negatif (`TC-A1`–`TC-A6`: arsip valid dengan `tar -tzf` dan `sha256sum -c`, tujuan *read-only* `chmod a-w`, tujuan tidak ada, sumber tidak ada, tujuan di dalam sumber, serta parameter kurang) di direktori sementara `mktemp -d` dengan hasil `11 lulus, 0 gagal, 0 dilewati`.
+- `evidence/uji_beban_nafis.txt`: pengamatan penggunaan CPU dan memori pada beban `10 MB` dan `300 MB` acak (`/dev/urandom`) masing-masing 3× run memakai `/usr/bin/time -v` (dengan Docker Desktop ditutup) serta pengamatan pohon proses `tar` → `gzip` melalui `ps -ef --forest`.
+- `docs/analisis-nafis.md`: analisis proses & pipa IPC (`tar` → `gzip`), sistem berkas/I/O, perbandingan CPU & memori dua beban, proteksi, keterbatasan, dan matriks kasus uji.
+
+**Konsep SO yang saya pelajari**
+- `tar -czf` menjalankan `gzip` sebagai *child process* yang terhubung lewat *anonymous pipe*. Pada beban `300 MB`, `ps -ef --forest` memperlihatkan `tar` (`4%` CPU) dan `gzip` (`99%` CPU) berjalan paralel di multi-core sehingga total CPU mencapai `103%`, dengan `gzip` sebagai titik berat komputasi (*CPU-bound*).
+- Penggunaan memori proses (*Maximum RSS*) tetap stabil di `8320–8576 KB` (~8,1–8,4 MiB) walau beban naik 30× (`10 MB` → `300 MB`), membuktikan aliran pipa bekerja secara *streaming* per blok tanpa memuat seluruh data ke RAM.
+- Efek *page cache* dan pemuatan biner awal terlihat pada `10 MB` Run 1 (`0,60 s`, 15 *major page faults*, 1488 *file system inputs*) yang lebih lambat daripada Run 2 (`0,54 s`) dan Run 3 (`0,56 s`) yang turun ke `0` *major page faults*.
+- Menulis ke `.partial` lalu `mv` di *filesystem* yang sama memanfaatkan *syscall* `rename` yang atomik agar tidak pernah ada arsip setengah jadi, sedangkan pengujian *read-only* (`TC-A2`) wajib memakai akun non-root karena `root` melewati pemeriksaan izin.
+
+**Kendala dan perbaikan (refleksi):** Di awal pengerjaan, `scripts/archive.sh` belum memakai shebang, izin eksekusi Git masih `100644`, sempat terkena perbedaan akhiran baris CRLF/LF antara Windows dan WSL, serta saat percobaan pembuatan data acak `dd` sempat terbuat berkas `urandom` di root repo. Perbaikannya: menambahkan `#!/usr/bin/env bash`, menormalkan akhiran baris LF (`.gitattributes`), mengaktifkan mode `100755` (`git update-index --chmod=+x`), menghapus berkas sementara, dan membiasakan `git add <nama_file>` serta cek `git status` dan `git diff --staged` sebelum commit. Dari pengerjaan ini saya memahami mekanisme pipa proses, penulisan atomik, pengukuran beban `/usr/bin/time -v`, dan alur branch/PR Git yang rapi; hal yang masih perlu saya pelajari lebih lanjut adalah pengecekan sisa ruang disk (`df`), sinkronisasi ke penyimpanan fisik (`fsync`), dan pengukuran I/O langsung pada *filesystem* disk di luar `tmpfs`.
+
+**Tautan:** repo pribadi `https://github.com/Princefrozz/so-backup-restore-5A` | branch `fitur/arsip` dan `fitur/arsip-cp3` | commit `29635a4`, `d88656a`, `9a7a6b3`, `77eaf3d`
 
 ## Bagian Khansa Khayyira K. (2510512059)
 
